@@ -1,0 +1,7 @@
+prueba,medida,sujetos_mayor,sujetos,p,lado,r_media
+todos los sujetos,F,28,39,0.0069,greater,
+al menos 2 despertares de cada tipo,F,18,27,0.0583,greater,
+todos los sujetos,rho,25,39,0.0161,greater,
+al menos 2 despertares de cada tipo,rho,19,27,0.0159,greater,
+todos los sujetos,I,12,39,0.0222,two-sided,
+correlación F-intensidad dentro de sujeto (≥3 despertares),F,15,23,0.0967,two-sided,0.221

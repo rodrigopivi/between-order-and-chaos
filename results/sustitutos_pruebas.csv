@@ -1,0 +1,5 @@
+prediccion,medida,contraste,sujetos_mayor,sujetos,dif_media,p,p_holm
+S1,F_mas_alla,experiencia - sin experiencia,24,39,1.3709476432001844,0.03634774980855582,0.10904324942566745
+S2,rho_mas_alla,experiencia - sin experiencia,15,39,-0.00023850333358854762,0.9669509450322948,1.0
+S3,F_mas_alla,ketamina - vigilia,5,10,-0.15064583600276066,0.8388671875,1.0
+S4,rho_mas_alla,ketamina - vigilia,8,10,0.0004014296234269851,0.009765625,0.0390625

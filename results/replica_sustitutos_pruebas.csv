@@ -1,0 +1,7 @@
+prueba,medida,sujetos_mayor,sujetos,dif_media,p_una_cola
+R1 (primary): pooled,F_mas_alla,18,33,0.48728687821052596,0.32321869884617627
+secondary: Multiple awakenings,F_mas_alla,9,17,0.8183284404965969,0.39095306396484375
+secondary: Zhang & Wamsley 2019,F_mas_alla,9,16,0.13555521828157535,0.3717803955078125
+secondary: pooled,rho_mas_alla,15,33,-0.0003780226060447144,0.8165319375693798
+secondary: pooled,F,15,33,-1.3095912412237705,0.6510073329554871
+secondary: pooled,rho,15,33,-0.01775654879309775,0.8717336221598089

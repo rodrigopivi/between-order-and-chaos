@@ -1,0 +1,8 @@
+numpy
+scipy
+pandas
+statsmodels
+mne
+numba
+matplotlib
+fooof==1.1.0
