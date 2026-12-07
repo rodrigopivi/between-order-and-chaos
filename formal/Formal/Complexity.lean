@@ -130,7 +130,7 @@ lemma negMulLog_pos' {x : ℝ} (h0 : 0 < x) (h1 : x < 1) : 0 < negMulLog x := by
 /-- A two-state distribution between order and disorder: (3/4, 1/4). -/
 noncomputable def between : Dist 2 where
   p := ![3 / 4, 1 / 4]
-  nonneg i := by fin_cases i <;> simp <;> norm_num
+  nonneg i := by fin_cases i <;> norm_num
   sum_one := by simp [Fin.sum_univ_two]; norm_num
 
 theorem entropy_between_pos : 0 < entropy between := by
