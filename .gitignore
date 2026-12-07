@@ -1,0 +1,6 @@
+# Datos crudos: se descargan con las instrucciones de data/README.md
+data/*
+!data/README.md
+__pycache__/
+*.pyc
+.DS_Store
