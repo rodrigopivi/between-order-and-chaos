@@ -89,14 +89,14 @@ theorem D_eq_zero_iff (P : Dist n) : D P = 0 ↔ ∀ i, P.p i = 1 / (n : ℝ) :=
 /-- The fully ordered distribution concentrated on state `k`. -/
 noncomputable def delta (k : Fin n) : Dist n where
   p i := if i = k then 1 else 0
-  nonneg i := by split_ifs <;> norm_num
+  nonneg i := by by_cases h : i = k <;> simp [h]
   sum_one := by simp
 
 theorem entropy_delta (k : Fin n) : entropy (delta k) = 0 := by
-  unfold entropy delta
+  unfold entropy
   apply Finset.sum_eq_zero
   intro i _
-  split_ifs <;> simp
+  by_cases h : i = k <;> simp [delta, h, negMulLog_zero, negMulLog_one]
 
 /-- Complexity is zero at total order. -/
 theorem C_delta (k : Fin n) : C (delta k) = 0 := by
@@ -122,6 +122,11 @@ theorem C_uniform (n : ℕ) (hn : 0 < n) : C (uniform n hn) = 0 := by
 
 /-! ## In between: complexity is positive -/
 
+lemma negMulLog_pos' {x : ℝ} (h0 : 0 < x) (h1 : x < 1) : 0 < negMulLog x := by
+  have hl : Real.log x < 0 := Real.log_neg h0 h1
+  unfold negMulLog
+  nlinarith [mul_pos h0 (neg_pos.mpr hl)]
+
 /-- A two-state distribution between order and disorder: (3/4, 1/4). -/
 noncomputable def between : Dist 2 where
   p := ![3 / 4, 1 / 4]
@@ -131,8 +136,8 @@ noncomputable def between : Dist 2 where
 theorem entropy_between_pos : 0 < entropy between := by
   unfold entropy between
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
-  have h1 : 0 < negMulLog (3 / 4 : ℝ) := negMulLog_pos (by norm_num) (by norm_num)
-  have h2 : 0 < negMulLog (1 / 4 : ℝ) := negMulLog_pos (by norm_num) (by norm_num)
+  have h1 : 0 < negMulLog (3 / 4 : ℝ) := negMulLog_pos' (by norm_num) (by norm_num)
+  have h2 : 0 < negMulLog (1 / 4 : ℝ) := negMulLog_pos' (by norm_num) (by norm_num)
   linarith
 
 theorem D_between_pos : 0 < D between := by
